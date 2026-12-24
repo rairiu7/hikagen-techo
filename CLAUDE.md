@@ -143,7 +143,7 @@
   - 自分で付け足してよい属性は `sponsored` / `noopener` / `target="_blank"` のみ。
 - もしも「どこでもリンク」の「リンク先URL」には**広告主サイトの URL** を入れる（自サイト `hikagen-techo.com` の URL は絶対に入れない）。
 - 既存の収益リンク：
-  - `/review/moneyforward/` … もしも「マネーフォワード クラウド登録プロモーション」(p_id=888) / 飛び先 `biz.moneyforward.com/accounting/`
+  - `/review/moneyforward/` … ~~もしも「マネーフォワード クラウド登録プロモーション」(p_id=888)~~ → 2026-12-24 終了していたので A8.net「＜個人事業主向け＞マネーフォワード クラウド」(s00000017718074・素材001・a8mat=4BIYCX+6JRRF6+3SPO+C8KZDE) に全ページ差し替え（らいさん了承）
   - `/review/airregi/` … Airレジ（提携・計測リンク実装は別途対応）
 
 ## アフィリエイト / 広告表示ルール（ステマ規制対応）
