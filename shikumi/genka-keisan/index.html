@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- ===== 基本メタ / SEO ===== -->
+<title>原価率の計算ページ——材料から1品の原価率・目標から売値・店全体の利益率まで。弁当屋が値付けに使っている計算をそのまま置きました｜火加減手帖</title>
+<meta name="description" content="飲食店の原価率を、材料を入れるだけで計算できる無料のページです。1品の原価率、目標の原価率から逆算した売値、月の売上と経費から店全体の原価率・人件費率・利益率まで出せます。原価率35%前後で回している弁当屋が、税込で計算すると原価率が低く見える落とし穴も含めて書きました。">
+<link rel="canonical" href="https://hikagen-techo.com/shikumi/genka-keisan/">
+
+<!-- ===== OGP ===== -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="原価率の計算ページ——材料から1品の原価率・目標から売値・店全体の利益率まで｜火加減手帖">
+<meta property="og:description" content="材料を入れるだけで、1品の原価率・逆算した売値・店全体の原価率と利益率が出る無料のページ。弁当屋が値付けに使っている計算をそのまま置きました。">
+<meta property="og:url" content="https://hikagen-techo.com/shikumi/genka-keisan/">
+<meta property="og:site_name" content="火加減手帖">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://hikagen-techo.com/ogp/shikumi-genka-keisan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hikagen-techo.com/ogp/shikumi-genka-keisan.png">
+
+<!-- ===== フォント ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"></noscript>
+
+<!-- ===== 共通スタイル ===== -->
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- ===== このページだけの計算機の見た目（色はデザイントークンのまま） ===== -->
+<style>
+.calc{background:#F5F5F3;border:1px solid #e4e4df;border-radius:10px;padding:20px 18px;margin:24px 0 28px}
+.calc__title{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.calc__lead{font-size:.9rem;color:#555;margin:0 0 14px}
+.calc__noscript{font-size:.9rem;color:#555}
+.calc__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 14px}
+.calc label{display:block;font-size:.85rem;color:#444;margin-bottom:4px}
+.calc input[type=number],.calc input[type=text],.calc select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cfcfc8;border-radius:6px;font-size:16px;background:#fff;color:#2D2D2D;font-family:inherit}
+.calc input:focus,.calc select:focus{outline:2px solid #6B7F5E;outline-offset:1px}
+.calc__rows{width:100%;border-collapse:collapse;margin:6px 0 8px}
+.calc__rows th{font-size:.8rem;font-weight:500;color:#555;text-align:left;padding:4px 4px}
+.calc__rows td{padding:3px 4px;vertical-align:middle}
+.calc__rows td.cost{font-family:'DM Mono',monospace;font-size:.9rem;white-space:nowrap;text-align:right;min-width:64px}
+.calc__rows input{padding:7px 6px!important}
+.calc__del{border:none;background:none;color:#888;font-size:1.1rem;cursor:pointer;padding:4px 6px}
+.calc__add{border:1px dashed #6B7F5E;background:#fff;color:#6B7F5E;border-radius:6px;padding:7px 12px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.calc__out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.calc__res{background:#fff;border-radius:8px;padding:12px;border:1px solid #e4e4df}
+.calc__res-num{font-family:'DM Sans',sans-serif;font-weight:600;font-size:1.45rem;color:#6B7F5E;line-height:1.2}
+.calc__res-label{font-size:.8rem;color:#555;margin-top:2px}
+.calc__note{font-size:.85rem;color:#555;margin:10px 0 0}
+.calc__warn{color:#a0522d}
+@media (max-width:560px){
+.calc{padding:16px 12px}
+.calc__rows thead{display:none}
+.calc__rows,.calc__rows tbody{display:block}
+.calc__rows tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;background:#fff;border:1px solid #e4e4df;border-radius:8px;padding:8px;margin-bottom:8px}
+.calc__rows td{padding:0}
+.calc__rows td:first-child{grid-column:1 / 4}
+.calc__rows td:nth-child(6){grid-column:4;grid-row:1;text-align:right}
+.calc__rows td.cost{grid-column:1 / 5;text-align:left;font-size:.85rem;color:#555}
+.calc__rows td[data-label]::before{content:attr(data-label);display:block;font-size:.72rem;color:#666;margin-bottom:2px}
+.calc__rows td.cost::before{display:inline!important;margin-right:6px}
+}
+</style>
+
+<!-- ===== 構造化データ: Person ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://hikagen-techo.com/#person",
+  "name": "HANABI",
+  "url": "https://hikagen-techo.com/about/",
+  "jobTitle": "地方で小商いを仕組み化する人",
+  "knowsAbout": ["小規模飲食店経営", "業務自動化", "Google Apps Script", "Python", "個人事業の経理"]
+}
+</script>
+
+<!-- ===== 構造化データ: Article ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "原価率の計算ページ——材料から1品の原価率・目標から売値・店全体の利益率まで",
+  "description": "飲食店の原価率を、材料を入れるだけで計算できる無料のページです。1品の原価率、目標の原価率から逆算した売値、月の売上と経費から店全体の原価率・人件費率・利益率まで出せます。",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hikagen-techo.com/shikumi/genka-keisan/" },
+  "author": { "@id": "https://hikagen-techo.com/#person" },
+  "publisher": { "@type": "Organization", "name": "火加減手帖", "url": "https://hikagen-techo.com/" },
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "ja",
+  "articleSection": "仕組み化・デジタル化",
+  "keywords": "原価率 計算, 飲食店 原価率, 原価率 計算方法, 飲食店 利益率, 人件費率, FL比率, 弁当屋, 売値 逆算"
+}
+</script>
+
+<!-- ===== 構造化データ: WebApplication（計算ページ） ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "飲食店の原価率の計算ページ",
+  "url": "https://hikagen-techo.com/shikumi/genka-keisan/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "author": { "@id": "https://hikagen-techo.com/#person" }
+}
+</script>
+
+<!-- ===== 構造化データ: BreadcrumbList ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hikagen-techo.com/" },
+    { "@type": "ListItem", "position": 2, "name": "仕組み化", "item": "https://hikagen-techo.com/shikumi/" },
+    { "@type": "ListItem", "position": 3, "name": "原価率の計算ページ", "item": "https://hikagen-techo.com/shikumi/genka-keisan/" }
+  ]
+}
+</script>
+
+<!-- ===== 構造化データ: FAQPage（本文FAQと文面一致） ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "原価率はどうやって計算しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "原価率は「1品の材料費 ÷ 税抜きの売値 × 100」で出します。たとえば材料費280円で、税抜きの売値が800円なら、280 ÷ 800 × 100 = 35%です。材料費には食材だけでなく、調味料と容器・割り箸などの包材も入れます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "原価率は税込みと税抜き、どちらの売値で計算しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "税抜きの売値で計算します。消費税は店の売上ではなく預かっているお金なので、税込みで割ると原価率が実際より低く見えます。持ち帰りの弁当（税率8%）で税込み800円なら、税抜きは約741円です。材料費280円の原価率は、税込みで割ると35.0%、税抜きで割ると37.8%になります。" }
+    },
+    {
+      "@type": "Question",
+      "name": "飲食店の原価率の目安は何%ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "一般には30%前後とよく言われます。私の弁当屋も目標は30%ですが、見栄えのために食材を足すので、実際の平均は35%前後です。高い商品では40%を超えることもあります。目安の数字より、自分の店の数字を毎月見られる状態にしておくほうが大事だと考えています。" }
+    },
+    {
+      "@type": "Question",
+      "name": "目標の原価率から売値を決めるにはどうしますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「材料費 ÷ 目標の原価率」で税抜きの売値が出ます。材料費280円で目標が35%なら、280 ÷ 0.35 = 800円（税抜き）です。持ち帰りなら8%、店内で食べるなら10%の消費税を足したものが税込みの売値になります。このページの2つ目の計算で、そのまま出せます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "人件費率やFL比率はどう計算しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "人件費率は「月の人件費 ÷ 月の税抜きの売上 × 100」、FL比率は「（材料費＋人件費）÷ 税抜きの売上 × 100」です。FL比率は60%以下が目安と一般に言われます。個人の店では自分の取り分を人件費に入れていないことが多いので、入れた場合と入れない場合の両方を見ると実態に近づきます。" }
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9N6KFC2LLS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9N6KFC2LLS');
+  // アフィリエイトリンクのクリック計測（表示には一切影響しない）
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var a = t.closest('a[rel~="sponsored"]');
+      if (!a) return;
+      var box = a.closest('.cta');
+      var title = box && box.querySelector('.cta__title');
+      gtag('event', 'affiliate_click', {
+        link_url: a.href,
+        link_domain: a.hostname || '',
+        cta_label: ((title ? title.textContent : a.textContent) || '').trim().slice(0, 100),
+        article_path: location.pathname
+      });
+    } catch (err) {}
+  }, true);
+</script>
+<!-- adsense:start -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4509078397261966" crossorigin="anonymous"></script>
+<!-- adsense:end -->
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__jp">火加減手帖</span>
+      <span class="brand__en">Hikagen Techo</span>
+    </a>
+    <nav class="gnav" aria-label="グローバルナビ">
+      <a href="/keiei/">経営のリアル</a>
+      <a href="/shikumi/">仕組み化</a>
+      <a href="/review/">正直レビュー</a>
+      <a href="/money/">お金</a>
+      <a href="/kaigyo/">開業・独立</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="article">
+
+  <!-- パンくず -->
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/">ホーム</a>
+    <span class="sep">/</span>
+    <a href="/shikumi/">仕組み化</a>
+    <span class="sep">/</span>
+    <span aria-current="page">原価率の計算ページ</span>
+  </nav>
+
+  <!-- 記事ヘッダー -->
+  <header class="post-header">
+    <span class="post-cat">仕組み化</span>
+    <h1 class="post-title">原価率の計算ページ——材料から1品の原価率・目標から売値・店全体の利益率まで。弁当屋が値付けに使っている計算をそのまま置きました</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-24">2026年12月24日 公開</time>
+      <span class="dot"></span>
+      <span>著者：HANABI</span>
+    </div>
+  </header>
+  <aside class="pr-notice" role="note" aria-label="広告に関する表示">
+    <span class="pr-notice__tag">PR</span>
+    <span>本記事はアフィリエイト広告を含みます。実際に使った物は使った感想を、使っていない物は調べた内容として、分けて書いています。</span>
+  </aside>
+
+  <div class="post-body">
+
+    <!-- ① 結論ファースト -->
+    <div class="lede">
+      <span class="lede__label">このページでできること</span>
+      <p>飲食店の原価率を、<strong>材料を入れるだけで計算できるページ</strong>です。計算は3つあります。①材料から1品の原価率を出す、②目標の原価率から売値を逆算する、③月の売上と経費から店全体の原価率・人件費率・利益率を出す、です。</p>
+      <p>私は弁当屋を2店舗やっていて、目標の原価率は30%、実際の平均は35%前後です。値付けのたびにスプレッドシートでやってきた計算を、そのまま使える形にしました。入れた数字はこの画面の中だけで計算し、どこにも送りません。</p>
+    </div>
+
+    <!-- ② 数値ハイライト -->
+    <div class="stat-row" role="group" aria-label="このページの数字">
+      <div class="stat"><div class="stat__num">30<span style="font-size:1rem">%</span></div><div class="stat__label">私の店の目標原価率</div></div>
+      <div class="stat"><div class="stat__num">35<span style="font-size:1rem">%前後</span></div><div class="stat__label">実際の平均原価率</div></div>
+      <div class="stat"><div class="stat__num">2.8<span style="font-size:1rem">pt</span></div><div class="stat__label">税込みで割ると低く見える差（例）</div></div>
+    </div>
+
+    <!-- 計算1 -->
+    <h2>① 材料から1品の原価率を出す</h2>
+    <p>材料ごとに「買った値段」「買った量」「1品に使う量」を入れると、1品あたりの材料費が出ます。調味料と容器も1行ずつ入れてください。単位は g・ml・個のどれでも、買った量と使う量を同じ単位にすれば合います。</p>
+
+    <div class="calc" id="calc1">
+      <p class="calc__title">1品の原価率</p>
+      <p class="calc__lead">例として弁当1個分を入れてあります（数字は例で、私の店の実際の材料ではありません）。書き換えて使ってください。</p>
+      <noscript><p class="calc__noscript">この計算はJavaScriptを使います。動かない場合は、下の「計算のしかた」の式で電卓でも同じ数字が出せます。</p></noscript>
+      <table class="calc__rows" aria-label="材料の一覧">
+        <thead><tr><th>材料</th><th>買った値段（円）</th><th>買った量</th><th>1品に使う量</th><th style="text-align:right">1品の費用</th><th></th></tr></thead>
+        <tbody id="c1-rows"></tbody>
+      </table>
+      <button type="button" class="calc__add" id="c1-add">＋ 材料を足す</button>
+      <div class="calc__grid" style="margin-top:14px">
+        <div><label for="c1-price">売値（円）</label><input type="number" id="c1-price" inputmode="decimal" min="0" value="800"></div>
+        <div><label for="c1-taxin">売値は</label><select id="c1-taxin"><option value="in" selected>税込み</option><option value="ex">税抜き</option></select></div>
+        <div><label for="c1-rate">消費税</label><select id="c1-rate"><option value="8" selected>8%（持ち帰り）</option><option value="10">10%（店内で食べる）</option></select></div>
+        <div><label for="c1-target">目標の原価率（%）</label><input type="number" id="c1-target" inputmode="decimal" min="1" max="99" value="35"></div>
+      </div>
+      <div class="calc__out" aria-live="polite">
+        <div class="calc__res"><div class="calc__res-num" id="c1-cost">—</div><div class="calc__res-label">1品の材料費</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c1-ratio">—</div><div class="calc__res-label">原価率（税抜きの売値で）</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c1-gross">—</div><div class="calc__res-label">1品の粗利（売値−材料費）</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c1-suggest">—</div><div class="calc__res-label">目標の原価率にする売値（税込み）</div></div>
+      </div>
+      <p class="calc__note" id="c1-note"></p>
+    </div>
+
+    <h3>計算のしかた</h3>
+    <ul>
+      <li><strong>1品の費用</strong> ＝ 買った値段 ÷ 買った量 × 1品に使う量</li>
+      <li><strong>原価率</strong> ＝ 1品の材料費の合計 ÷ 税抜きの売値 × 100</li>
+      <li><strong>税抜きの売値</strong> ＝ 税込みの売値 ÷ 1.08（店内で食べるなら ÷ 1.10）</li>
+    </ul>
+    <p>私の店で最初に原価計算をしたときは、調味料の使う量が分からず、調理の前と後で重さを測るところから始めました（<a href="/shikumi/genka-kanri/">調味料をこっそり測った話</a>）。使う量がはっきりしない材料は、少し多めの数字を入れておくと、思ったより儲かっていなかったという外れ方を避けられます。</p>
+
+    <div class="cta">
+      <div class="cta__label">使う量を測るのに調べたもの</div>
+      <p class="cta__title">デジタルスケール（業務用）</p>
+      <p class="cta__body">調味料の使う量を測るのに使います。楽天市場で「デジタルスケール 業務用」を探せるページです。私が使っている物（型番）の紹介ではなく、調べた内容として載せています。</p>
+      <a class="btn" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%20%E6%A5%AD%E5%8B%99%E7%94%A8%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+      <small>※ 当サイトはアフィリエイト広告（楽天市場）を利用しています。</small>
+    </div>
+
+    <h3>税込みで割ると原価率が低く見える</h3>
+    <p>一番よくある取り違えが、税込みの売値で割ってしまうことです。持ち帰りの弁当を税込み800円で売っていて、材料費が280円の場合で比べます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>割る売値</th><th>計算</th><th>原価率</th></tr></thead>
+        <tbody>
+          <tr><td>税込み 800円</td><td>280 ÷ 800</td><td>35.0%</td></tr>
+          <tr><td>税抜き 約741円</td><td>280 ÷ 740.7</td><td><strong>37.8%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>差は2.8ポイントです。消費税は預かっているお金で、店の売上ではありません。目標を35%に置いているつもりで税込みで計算していると、実際は38%近くになっている、ということが起きます。このページの計算は、売値を税込みで入れても税抜きに直してから割っています。</p>
+
+    <h3>容器代を入れ忘れない</h3>
+    <p>弁当や持ち帰りでは、容器・ふた・割り箸・袋も1品ごとにかかる費用です。私の店では使い捨ての容器を6種類で回していて（<a href="/review/bento-youki/">容器の使い分け</a>）、容器の種類によって1個あたりの費用も変わります。食材だけで計算すると、原価率は実際より低く出ます。</p>
+
+    <!-- 計算2 -->
+    <h2>② 目標の原価率から売値を逆算する</h2>
+    <p>新しい商品を出すときや値上げを考えるときは、材料費から売値を決めます。材料費と目標の原価率を入れると、税抜き・税込みの売値が出ます。</p>
+
+    <div class="calc" id="calc2">
+      <p class="calc__title">売値の逆算</p>
+      <p class="calc__lead">入っている数字は例です。</p>
+      <noscript><p class="calc__noscript">この計算はJavaScriptを使います。式は「材料費 ÷ 目標の原価率」です。</p></noscript>
+      <div class="calc__grid">
+        <div><label for="c2-cost">1品の材料費（円）</label><input type="number" id="c2-cost" inputmode="decimal" min="0" value="280"></div>
+        <div><label for="c2-target">目標の原価率（%）</label><input type="number" id="c2-target" inputmode="decimal" min="1" max="99" value="30"></div>
+        <div><label for="c2-round">端数</label><select id="c2-round"><option value="10" selected>10円単位に切り上げ</option><option value="50">50円単位に切り上げ</option><option value="1">そのまま</option></select></div>
+      </div>
+      <div class="calc__out" aria-live="polite">
+        <div class="calc__res"><div class="calc__res-num" id="c2-ex">—</div><div class="calc__res-label">税抜きの売値</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c2-in8">—</div><div class="calc__res-label">税込み（持ち帰り 8%）</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c2-in10">—</div><div class="calc__res-label">税込み（店内 10%）</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c2-real">—</div><div class="calc__res-label">端数を丸めたあとの原価率（持ち帰り）</div></div>
+      </div>
+    </div>
+
+    <p>私の店は、開業のときにネットで見た「原価率30%前後」を基準に逆算して値付けをしました。出てきた値段が大手より高くても、そのまま出しています。価格で大手と争わないと決めていたからです（<a href="/keiei/nebuke/">値付けの話</a>）。ただ、実際には見栄えのために食材を足してしまい、平均は35%前後に寄っています。逆算で出した売値は、<strong>盛り付けで材料が増えたときの余白</strong>があるかどうかも見てください。</p>
+    <p>原価率を%で決めない場面もあります。「2,000円で作って」と頼まれる別注の弁当は、先に残したい金額を決めて、残りを食材に回します。そういう注文には、この逆算より「売値−残したい金額＝材料に使える額」の引き算のほうが合います。</p>
+
+    <!-- 計算3 -->
+    <h2>③ 店全体の原価率・人件費率・利益率を出す</h2>
+    <p>1品ごとの原価率がよくても、店全体で見ると残らないことがあります。月の数字を入れると、店全体の原価率・人件費率・FL比率（材料費と人件費を足した割合）・利益率が出ます。会計ソフトの月の数字をそのまま入れると早いです。</p>
+
+    <div class="calc" id="calc3">
+      <p class="calc__title">店全体の月の数字</p>
+      <p class="calc__lead">入っている数字は例です（私の店の実際の数字ではありません）。</p>
+      <noscript><p class="calc__noscript">この計算はJavaScriptを使います。式は下の「見方」にあります。</p></noscript>
+      <div class="calc__grid">
+        <div><label for="c3-sales">月の売上（税抜き・円）</label><input type="number" id="c3-sales" inputmode="decimal" min="0" value="1000000"></div>
+        <div><label for="c3-food">月の材料費（容器を含む・円）</label><input type="number" id="c3-food" inputmode="decimal" min="0" value="350000"></div>
+        <div><label for="c3-labor">月の人件費（円）</label><input type="number" id="c3-labor" inputmode="decimal" min="0" value="200000"></div>
+        <div><label for="c3-self">自分の取り分（円・任意）</label><input type="number" id="c3-self" inputmode="decimal" min="0" value="0"></div>
+        <div><label for="c3-rent">家賃（円）</label><input type="number" id="c3-rent" inputmode="decimal" min="0" value="80000"></div>
+        <div><label for="c3-util">水道光熱費（円）</label><input type="number" id="c3-util" inputmode="decimal" min="0" value="50000"></div>
+        <div><label for="c3-other">そのほかの経費（円）</label><input type="number" id="c3-other" inputmode="decimal" min="0" value="70000"></div>
+      </div>
+      <div class="calc__out" aria-live="polite">
+        <div class="calc__res"><div class="calc__res-num" id="c3-food-r">—</div><div class="calc__res-label">原価率</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c3-labor-r">—</div><div class="calc__res-label">人件費率</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c3-fl-r">—</div><div class="calc__res-label">FL比率</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c3-profit">—</div><div class="calc__res-label">月に残る額</div></div>
+        <div class="calc__res"><div class="calc__res-num" id="c3-profit-r">—</div><div class="calc__res-label">利益率</div></div>
+      </div>
+      <p class="calc__note" id="c3-note"></p>
+    </div>
+
+    <h3>見方</h3>
+    <ul>
+      <li><strong>原価率</strong> ＝ 材料費 ÷ 売上 × 100</li>
+      <li><strong>人件費率</strong> ＝ 人件費（自分の取り分を入れた場合はそれも）÷ 売上 × 100</li>
+      <li><strong>FL比率</strong> ＝（材料費＋人件費）÷ 売上 × 100。一般に60%以下が目安と言われます</li>
+      <li><strong>利益率</strong> ＝（売上 − 経費の合計）÷ 売上 × 100</li>
+    </ul>
+    <p>個人の店で気をつけたいのは、<strong>自分の働いた分が人件費に入っていない</strong>ことです。経費の上では利益が出ていても、それは自分の給料の分だったりします。私は事業3年目で初めて自分の時給を計算して、286円という数字を見ました（<a href="/keiei/jikyu-keisan/">時給の計算の話</a>）。「自分の取り分」の欄に、自分が欲しい月給を入れて、それでも残るかを見てみてください。</p>
+    <p>水道光熱費も、作る量に合わせて増えます。私の店では生産が増えるにつれて、月2万円台から7万円近くまで上がりました（<a href="/money/konetsuhi/">光熱費の話</a>）。売上が伸びた月ほど、原価率だけでなく経費全体の割合を見直す価値があります。</p>
+
+    <div class="cta">
+      <div class="cta__label">月の数字を毎月見るために使っているもの</div>
+      <p class="cta__title">マネーフォワード クラウド会計</p>
+      <p class="cta__body">仕入れの支払いを事業用カードに寄せて、その明細を自動で取り込んでいます。月末に、この計算に入れる材料費と経費がそのまま出ます。</p>
+      <a class="btn" href="//af.moshimo.com/af/c/click?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364&url=https%3A%2F%2Fbiz.moneyforward.com%2Faccounting%2F%3Fprovider%3Dmoshimo%26provider_info%3Daccounting_other%26utm_source%3Dmoshimo%26utm_medium%3Daffiliate%26utm_campaign%3Daccounting_other" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>マネーフォワードの公式情報を見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364" width="1" height="1" style="border:none;" alt="" loading="lazy">
+      <small>※ 当サイトはアフィリエイト広告（もしもアフィリエイト）を利用しています。</small>
+    </div>
+
+    <!-- まとめ -->
+    <h2>まとめ</h2>
+    <p>原価率は「材料費 ÷ 税抜きの売値」で出します。調味料と容器まで入れること、税抜きで割ることの2つを守るだけで、数字はかなり実態に近づきます。</p>
+    <p>目安の30%に合わせることより、自分の店の数字を値付けのたびに出せる状態にしておくほうが役に立ちます。私も目標30%・実際35%前後というずれを抱えたまま、商品ごとに出して判断しています。このページは、そのための計算をまとめたものです。</p>
+
+    <!-- share:start -->
+    <aside class="share" aria-label="この記事を共有する">
+      <p class="share__label">役に立ったら、共有してもらえるとうれしいです</p>
+      <div class="share__list">
+        <a class="share__btn share__btn--x" href="https://x.com/intent/post?text=%E5%8E%9F%E4%BE%A1%E7%8E%87%E3%81%AE%E8%A8%88%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E2%80%94%E2%80%94%E6%9D%90%E6%96%99%E3%81%8B%E3%82%891%E5%93%81%E3%81%AE%E5%8E%9F%E4%BE%A1%E7%8E%87%E3%83%BB%E7%9B%AE%E6%A8%99%E3%81%8B%E3%82%89%E5%A3%B2%E5%80%A4%E3%83%BB%E5%BA%97%E5%85%A8%E4%BD%93%E3%81%AE%E5%88%A9%E7%9B%8A%E7%8E%87%E3%81%BE%E3%81%A7&amp;url=https%3A%2F%2Fhikagen-techo.com%2Fshikumi%2Fgenka-keisan%2F" target="_blank" rel="noopener nofollow">X</a>
+        <a class="share__btn share__btn--line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fhikagen-techo.com%2Fshikumi%2Fgenka-keisan%2F" target="_blank" rel="noopener nofollow">LINE</a>
+        <a class="share__btn share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhikagen-techo.com%2Fshikumi%2Fgenka-keisan%2F" target="_blank" rel="noopener nofollow">Facebook</a>
+        <a class="share__btn share__btn--hatena" href="https://b.hatena.ne.jp/entry/s/hikagen-techo.com/shikumi/genka-keisan/" target="_blank" rel="noopener nofollow">はてブ</a>
+        <a class="share__btn share__btn--threads" href="https://www.threads.net/intent/post?text=%E5%8E%9F%E4%BE%A1%E7%8E%87%E3%81%AE%E8%A8%88%E7%AE%97%E3%83%9A%E3%83%BC%E3%82%B8%E2%80%94%E2%80%94%E6%9D%90%E6%96%99%E3%81%8B%E3%82%891%E5%93%81%E3%81%AE%E5%8E%9F%E4%BE%A1%E7%8E%87%E3%83%BB%E7%9B%AE%E6%A8%99%E3%81%8B%E3%82%89%E5%A3%B2%E5%80%A4%E3%83%BB%E5%BA%97%E5%85%A8%E4%BD%93%E3%81%AE%E5%88%A9%E7%9B%8A%E7%8E%87%E3%81%BE%E3%81%A7%20https%3A%2F%2Fhikagen-techo.com%2Fshikumi%2Fgenka-keisan%2F" target="_blank" rel="noopener nofollow">Threads</a>
+      </div>
+    </aside>
+    <!-- share:end -->
+
+    <!-- 著者ボックス -->
+    <aside class="author">
+      <div class="author__avatar" aria-hidden="true">火</div>
+      <div>
+        <p class="author__name">HANABI｜地方で小商いを仕組み化する人</p>
+        <p class="author__bio">人口5万人未満の地方都市で弁当・惣菜店を2店舗経営（開業3年目）。元自動車部品メーカーの生産技術職。GAS・Python・VBAによる業務自動化を、自分の店で試しながら記録しています。<a href="/about/">プロフィール</a></p>
+      </div>
+    </aside>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 class="faq__heading" id="faq-heading">よくある質問<span class="en">FAQ</span></h2>
+      <details>
+        <summary>原価率はどうやって計算しますか？</summary>
+        <div class="faq__a"><p>原価率は「1品の材料費 ÷ 税抜きの売値 × 100」で出します。たとえば材料費280円で、税抜きの売値が800円なら、280 ÷ 800 × 100 = 35%です。材料費には食材だけでなく、調味料と容器・割り箸などの包材も入れます。</p></div>
+      </details>
+      <details>
+        <summary>原価率は税込みと税抜き、どちらの売値で計算しますか？</summary>
+        <div class="faq__a"><p>税抜きの売値で計算します。消費税は店の売上ではなく預かっているお金なので、税込みで割ると原価率が実際より低く見えます。持ち帰りの弁当（税率8%）で税込み800円なら、税抜きは約741円です。材料費280円の原価率は、税込みで割ると35.0%、税抜きで割ると37.8%になります。</p></div>
+      </details>
+      <details>
+        <summary>飲食店の原価率の目安は何%ですか？</summary>
+        <div class="faq__a"><p>一般には30%前後とよく言われます。私の弁当屋も目標は30%ですが、見栄えのために食材を足すので、実際の平均は35%前後です。高い商品では40%を超えることもあります。目安の数字より、自分の店の数字を毎月見られる状態にしておくほうが大事だと考えています。</p></div>
+      </details>
+      <details>
+        <summary>目標の原価率から売値を決めるにはどうしますか？</summary>
+        <div class="faq__a"><p>「材料費 ÷ 目標の原価率」で税抜きの売値が出ます。材料費280円で目標が35%なら、280 ÷ 0.35 = 800円（税抜き）です。持ち帰りなら8%、店内で食べるなら10%の消費税を足したものが税込みの売値になります。このページの2つ目の計算で、そのまま出せます。</p></div>
+      </details>
+      <details>
+        <summary>人件費率やFL比率はどう計算しますか？</summary>
+        <div class="faq__a"><p>人件費率は「月の人件費 ÷ 月の税抜きの売上 × 100」、FL比率は「（材料費＋人件費）÷ 税抜きの売上 × 100」です。FL比率は60%以下が目安と一般に言われます。個人の店では自分の取り分を人件費に入れていないことが多いので、入れた場合と入れない場合の両方を見ると実態に近づきます。</p></div>
+      </details>
+    </section>
+
+    <!-- 関連記事 -->
+    <!-- ad-slot:start -->
+    <aside class="ad-slot" aria-label="広告">
+      <p class="ad-slot__label">PR・この店で実際に使っている道具</p>
+      <ul class="ad-slot__list">
+        <li class="ad-slot__item"><span class="ad-slot__name">会計ソフト：マネーフォワード クラウド会計</span><span class="ad-slot__note">事業用カードと口座の明細を自動で取り込んでいます。</span><a href="//af.moshimo.com/af/c/click?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364&url=https%3A%2F%2Fbiz.moneyforward.com%2Faccounting%2F%3Fprovider%3Dmoshimo%26provider_info%3Daccounting_other%26utm_source%3Dmoshimo%26utm_medium%3Daffiliate%26utm_campaign%3Daccounting_other" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>公式サイトを見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">食品表示ラベル：ブラザー ラベルプリンター</span><span class="ad-slot__note">原材料やアレルギーの表示ラベルを印刷しています。</span><a href="https://amzn.to/49CpywV" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">炊飯：タイガー 業務用炊飯ジャー JNO-A361-XS（2升炊き）</span><span class="ad-slot__note">1年以上、1日2回以上炊いています。</span><a href="https://amzn.to/3PPnmLW" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">製氷機：パナソニック SIM-AS2500</span><span class="ad-slot__note">今の店で使っている、幅395mmの25kgクラスです。</span><a href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fsim-s2500%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </aside>
+    <!-- ad-slot:end -->
+
+    <nav class="related" aria-label="関連記事">
+      <h2 class="related__heading">あわせて読みたい</h2>
+      <div class="related__list">
+        <a class="related__item" href="/keiei/nebuke/">
+          <span class="related__cat">経営のリアル</span>
+          <div class="related__title">大手と価格で戦わない——弁当屋が原価率35%・800円台の値付けにたどり着くまで</div>
+        </a>
+        <a class="related__item" href="/shikumi/genka-kanri/">
+          <span class="related__cat">仕組み化</span>
+          <div class="related__title">調味料をこっそり測るところから始めた——弁当屋の原価計算、どんぶりから抜け出すまで</div>
+        </a>
+        <a class="related__item" href="/keiei/jikyu-keisan/">
+          <span class="related__cat">経営のリアル</span>
+          <div class="related__title">時給286円。弁当屋が事業3年目で初めて計算した自分の労働単価と、それでも続ける理由</div>
+        </a>
+      </div>
+    </nav>
+
+  </div><!-- /.post-body -->
+</article>
+  <!-- side:start -->
+  <aside class="side-rail side-rail--left" aria-label="広告">
+    <div class="side-rail__box">
+      <p class="side-rail__label">PR・今の店の厨房機器</p>
+      <ul class="side-rail__list">
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/gas-table/">マルゼン ガスレンジ RGR-1264D</a><span class="side-rail__note">今の店で使っている4口・オーブン付き。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Frgr-1264b%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/gas-fryer/">マルゼン フライヤー MGF-CM10K</a><span class="side-rail__note">今の店で使っている油量10Lの1槽式。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fmgf-cm10k%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/cold-table/">コールドテーブル LCU-151PX-EF</a><span class="side-rail__note">今の店で使っている LCU-151PM-EF の後継機。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Flcu-151px-ef%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+  </aside>
+  <aside class="side-rail side-rail--right" aria-label="広告">
+    <div class="side-rail__box">
+      <p class="side-rail__label">PR・この店で実際に使っている道具</p>
+      <ul class="side-rail__list">
+        <li class="side-rail__item"><span class="side-rail__name">会計ソフト：マネーフォワード クラウド会計</span><span class="side-rail__note">事業用カードと口座の明細を自動で取り込んでいます。</span><a href="//af.moshimo.com/af/c/click?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364&url=https%3A%2F%2Fbiz.moneyforward.com%2Faccounting%2F%3Fprovider%3Dmoshimo%26provider_info%3Daccounting_other%26utm_source%3Dmoshimo%26utm_medium%3Daffiliate%26utm_campaign%3Daccounting_other" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>公式サイトを見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5588725&p_id=888&pc_id=1087&pl_id=11364" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="side-rail__item"><span class="side-rail__name">食品表示ラベル：ブラザー ラベルプリンター</span><span class="side-rail__note">原材料やアレルギーの表示ラベルを印刷しています。</span><a href="https://amzn.to/49CpywV" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="side-rail__item"><span class="side-rail__name">炊飯：タイガー 業務用炊飯ジャー JNO-A361-XS（2升炊き）</span><span class="side-rail__note">1年以上、1日2回以上炊いています。</span><a href="https://amzn.to/3PPnmLW" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="side-rail__item"><span class="side-rail__name">製氷機：パナソニック SIM-AS2500</span><span class="side-rail__note">今の店で使っている、幅395mmの25kgクラスです。</span><a href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fsim-s2500%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+  </aside>
+  <!-- side:end -->
+</main>
+
+<!-- ===== フッター ===== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <div><span class="jp">火加減手帖</span> <span class="en">Hikagen Techo</span></div>
+        <div class="site-footer__tag">地方の小さな飲食店が、仕組みで勝つ。</div>
+      </div>
+        <nav aria-label="フッターナビ">
+          <a href="/keiei/">経営のリアル</a>
+          <a href="/shikumi/">仕組み化</a>
+          <a href="/review/">正直レビュー</a>
+          <a href="/money/">お金</a>
+          <a href="/kaigyo/">開業・独立</a>
+          <a href="/about/">この人について</a>
+          <a href="/privacy/">プライバシーポリシー</a>
+          <a href="/contact/">お問い合わせ</a>
+          <a href="/disclaimer/">免責事項</a>
+          <a href="/disclosure/">運営方針</a>
+        </nav>
+    </div>
+    <div class="site-footer__bottom">© 2026 火加減手帖 (Hikagen Techo)</div>
+  </div>
+</footer>
+
+<!-- ===== 計算（入れた数字はこの画面の中だけで使い、どこにも送らない） ===== -->
+<script>
+(function () {
+  try {
+    function $(id) { return document.getElementById(id); }
+    function num(v) { var n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
+    function yen(n) { return isFinite(n) ? Math.round(n).toLocaleString('ja-JP') + '円' : '—'; }
+    function pct(n) { return isFinite(n) ? (Math.round(n * 10) / 10).toFixed(1) + '%' : '—'; }
+    function ceilTo(n, step) { return step > 1 ? Math.ceil(n / step) * step : Math.round(n); }
+
+    // ---- 計算1：材料から1品の原価率 ----
+    var rowsEl = $('c1-rows');
+    var sample = [
+      ['ごはん（米）', 2000, 5000, 200],
+      ['主菜の肉', 1200, 1000, 100],
+      ['副菜の野菜', 300, 1000, 80],
+      ['調味料', 400, 1000, 15],
+      ['容器・ふた・箸', 3000, 100, 1]
+    ];
+    function addRow(v) {
+      v = v || ['', '', '', ''];
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><input type="text" aria-label="材料" placeholder="材料" value="' + String(v[0]).replace(/"/g, '&quot;') + '"></td>' +
+        '<td data-label="買った値段（円）"><input type="number" inputmode="decimal" min="0" aria-label="買った値段（円）" value="' + v[1] + '"></td>' +
+        '<td data-label="買った量"><input type="number" inputmode="decimal" min="0" aria-label="買った量" value="' + v[2] + '"></td>' +
+        '<td data-label="1品に使う量"><input type="number" inputmode="decimal" min="0" aria-label="1品に使う量" value="' + v[3] + '"></td>' +
+        '<td class="cost" data-label="1品の費用">—</td>' +
+        '<td><button type="button" class="calc__del" aria-label="この材料を消す">×</button></td>';
+      rowsEl.appendChild(tr);
+      tr.querySelector('.calc__del').addEventListener('click', function () { tr.parentNode.removeChild(tr); calc1(); });
+      tr.addEventListener('input', calc1);
+    }
+    function calc1() {
+      var total = 0;
+      var trs = rowsEl.querySelectorAll('tr');
+      for (var i = 0; i < trs.length; i++) {
+        var ins = trs[i].querySelectorAll('input');
+        var price = num(ins[1].value), qty = num(ins[2].value), use = num(ins[3].value);
+        var c = qty > 0 ? price / qty * use : 0;
+        total += c;
+        trs[i].querySelector('.cost').textContent = qty > 0 ? (Math.round(c * 10) / 10).toLocaleString('ja-JP') + '円' : '—';
+      }
+      var rate = num($('c1-rate').value) / 100;
+      var p = num($('c1-price').value);
+      var ex = $('c1-taxin').value === 'in' ? p / (1 + rate) : p;
+      var inc = ex * (1 + rate);
+      var target = num($('c1-target').value) / 100;
+      $('c1-cost').textContent = yen(total);
+      $('c1-ratio').textContent = ex > 0 ? pct(total / ex * 100) : '—';
+      $('c1-gross').textContent = ex > 0 ? yen(ex - total) + '（税抜き）' : '—';
+      $('c1-suggest').textContent = target > 0 ? yen(Math.ceil(total / target * (1 + rate) / 10) * 10) : '—';
+      var note = '';
+      if (ex > 0 && $('c1-taxin').value === 'in') {
+        note = '税込み' + yen(p) + 'を税抜き' + yen(ex) + 'に直して割っています。税込みのまま割ると ' + pct(total / p * 100) + ' と低く見えます。';
+      }
+      if (ex > 0 && target > 0 && total / ex > target) {
+        note += ' <span class="calc__warn">目標の' + pct(target * 100) + 'を超えています。</span>';
+      }
+      $('c1-note').innerHTML = note;
+    }
+    for (var s = 0; s < sample.length; s++) addRow(sample[s]);
+    $('c1-add').addEventListener('click', function () { addRow(); calc1(); });
+    ['c1-price', 'c1-taxin', 'c1-rate', 'c1-target'].forEach(function (id) {
+      $(id).addEventListener('input', calc1); $(id).addEventListener('change', calc1);
+    });
+    calc1();
+
+    // ---- 計算2：売値の逆算 ----
+    function calc2() {
+      var cost = num($('c2-cost').value), t = num($('c2-target').value) / 100, step = num($('c2-round').value);
+      if (!(cost > 0 && t > 0)) { ['c2-ex', 'c2-in8', 'c2-in10', 'c2-real'].forEach(function (id) { $(id).textContent = '—'; }); return; }
+      var ex = cost / t;
+      var in8 = ceilTo(ex * 1.08, step), in10 = ceilTo(ex * 1.10, step);
+      $('c2-ex').textContent = yen(ex);
+      $('c2-in8').textContent = yen(in8);
+      $('c2-in10').textContent = yen(in10);
+      $('c2-real').textContent = pct(cost / (in8 / 1.08) * 100);
+    }
+    ['c2-cost', 'c2-target', 'c2-round'].forEach(function (id) {
+      $(id).addEventListener('input', calc2); $(id).addEventListener('change', calc2);
+    });
+    calc2();
+
+    // ---- 計算3：店全体 ----
+    function calc3() {
+      var sales = num($('c3-sales').value), food = num($('c3-food').value), labor = num($('c3-labor').value),
+          self = num($('c3-self').value), rent = num($('c3-rent').value), util = num($('c3-util').value), other = num($('c3-other').value);
+      if (!(sales > 0)) { ['c3-food-r', 'c3-labor-r', 'c3-fl-r', 'c3-profit', 'c3-profit-r'].forEach(function (id) { $(id).textContent = '—'; }); $('c3-note').textContent = ''; return; }
+      var L = labor + self;
+      var profit = sales - food - L - rent - util - other;
+      $('c3-food-r').textContent = pct(food / sales * 100);
+      $('c3-labor-r').textContent = pct(L / sales * 100);
+      $('c3-fl-r').textContent = pct((food + L) / sales * 100);
+      $('c3-profit').textContent = yen(profit);
+      $('c3-profit-r').textContent = pct(profit / sales * 100);
+      var note = '';
+      if (self === 0) {
+        var p0 = profit;
+        note = '自分の取り分が0円のままです。月に残る' + yen(p0) + 'が、自分の給料の分も兼ねています。';
+      } else {
+        note = '自分の取り分' + yen(self) + 'を人件費に入れて計算しています。';
+      }
+      if ((food + L) / sales > 0.6) note += ' <span class="calc__warn">FL比率が60%を超えています。</span>';
+      $('c3-note').innerHTML = note;
+    }
+    ['c3-sales', 'c3-food', 'c3-labor', 'c3-self', 'c3-rent', 'c3-util', 'c3-other'].forEach(function (id) {
+      $(id).addEventListener('input', calc3);
+    });
+    calc3();
+  } catch (e) {
+    // 計算が動かなくても、本文と式はそのまま読める
+  }
+})();
+</script>
+</body>
+</html>
