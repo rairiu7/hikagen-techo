@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- ===== 基本メタ / SEO ===== -->
+<title>カード決済の営業を断り続けている弁当屋が、入れたらどうなるかを計算した——現金とPayPayだけの店で、手数料3%を取り返すのに要る新しいお客さんの数（※今も悩み中）｜火加減手帖</title>
+<meta name="description" content="うちの店の支払い方法は、現金とPayPayだけです。クレジットカードの端末の営業は、手数料が気になって断ってきました。入れたら手数料がいくら増えて、新しいお客さんが何人来れば取り返せるかを計算し、買うのをやめた人が3年間で何人いたかと並べた記録です。">
+<link rel="canonical" href="https://hikagen-techo.com/keiei/card-kessai/">
+
+<!-- ===== OGP ===== -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="カード決済の営業を断り続けている弁当屋が、入れたらどうなるかを計算した——現金とPayPayだけの店で、手数料3%を取り返すのに要る新しいお客さんの数（※今も悩み中）｜火加減手帖">
+<meta property="og:description" content="現金とPayPayだけの弁当屋が、カード決済を入れたらどうなるかを計算した。増える手数料と、取り返すのに要る新しいお客さんの数。3年間で買うのをやめた人は1人だった。">
+<meta property="og:url" content="https://hikagen-techo.com/keiei/card-kessai/">
+<meta property="og:site_name" content="火加減手帖">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://hikagen-techo.com/ogp/keiei-card-kessai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hikagen-techo.com/ogp/keiei-card-kessai.png">
+
+<!-- ===== フォント ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"></noscript>
+
+<!-- ===== 共通スタイル ===== -->
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- ===== 構造化データ: Person ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://hikagen-techo.com/#person",
+  "name": "HANABI",
+  "url": "https://hikagen-techo.com/about/",
+  "jobTitle": "地方で小商いを仕組み化する人",
+  "knowsAbout": [
+    "小規模飲食店経営",
+    "業務自動化",
+    "Google Apps Script",
+    "Python",
+    "個人事業の経理"
+  ]
+}
+</script>
+
+<!-- ===== 構造化データ: Article ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "カード決済の営業を断り続けている弁当屋が、入れたらどうなるかを計算した——現金とPayPayだけの店で、手数料3%を取り返すのに要る新しいお客さんの数（※今も悩み中）",
+  "description": "うちの店の支払い方法は、現金とPayPayだけです。クレジットカードの端末の営業は、手数料が気になって断ってきました。入れたら手数料がいくら増えて、新しいお客さんが何人来れば取り返せるかを計算し、買うのをやめた人が3年間で何人いたかと並べた記録です。",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://hikagen-techo.com/keiei/card-kessai/"
+  },
+  "author": {
+    "@id": "https://hikagen-techo.com/#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "火加減手帖",
+    "url": "https://hikagen-techo.com/"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "articleSection": "経営のリアル",
+  "keywords": "飲食店 カード決済 手数料, 個人店 クレジットカード 導入, 弁当屋 キャッシュレス, PayPay 店舗 手数料, 現金のみ 店, 決済端末 営業電話"
+}
+</script>
+
+<!-- ===== 構造化データ: BreadcrumbList ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://hikagen-techo.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "経営のリアル",
+      "item": "https://hikagen-techo.com/keiei/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "カード決済を入れたらどうなるかを計算した記録",
+      "item": "https://hikagen-techo.com/keiei/card-kessai/"
+    }
+  ]
+}
+</script>
+
+<!-- ===== 構造化データ: FAQPage（本文FAQと一致） ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "個人の飲食店は、クレジットカード決済を入れたほうがいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "私は、まだ入れていません。計算すると手数料の負担は思ったより小さかったのですが、支払い方法が理由で買うのをやめた人は、気づいた範囲で3年間に1人でした。入れても新しいお客さんが来るとは思いにくく、今も悩んでいます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "クレジットカード決済の手数料は、どれくらいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026年12月に各社の料金のページを見ると、お店で使う場合は3.2%台が多く、相場は約2.7〜3.7%と案内されていました。この記事では3%で計算しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PayPayの手数料は、どれくらいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026年12月の公式のページでは、月額のかからないプランで1.98%（税別）です。消費税を足すと約2.2%で、売上1,000円につき約22円です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PayPayは、申し込みからどれくらいで使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "私の場合は、店を開く2か月ほど前にWebから申し込み、1週間ほどでQRコードが送られてきました。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カード決済を入れると、売上は増えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "アンケートの結果には幅があります。469人への調査では「売上が増えた」が27%、「変化がない」が67%でした。個人事業主130人への調査では、「増えた」が66.1%でした。どちらも答えた人の実感で、カードだけの効果とは言い切れません。"
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9N6KFC2LLS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9N6KFC2LLS');
+  // アフィリエイトリンクのクリック計測（表示には一切影響しない）
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var a = t.closest('a[rel~="sponsored"]');
+      if (!a) return;
+      var box = a.closest('.cta');
+      var title = box && box.querySelector('.cta__title');
+      gtag('event', 'affiliate_click', {
+        link_url: a.href,
+        link_domain: a.hostname || '',
+        cta_label: ((title ? title.textContent : a.textContent) || '').trim().slice(0, 100),
+        article_path: location.pathname
+      });
+    } catch (err) {}
+  }, true);
+</script>
+<!-- adsense:start -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4509078397261966" crossorigin="anonymous"></script>
+<!-- adsense:end -->
+</head>
+
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__jp">火加減手帖</span>
+      <span class="brand__en">Hikagen Techo</span>
+    </a>
+    <nav class="gnav" aria-label="グローバルナビ">
+      <a href="/keiei/">経営のリアル</a>
+      <a href="/shikumi/">仕組み化</a>
+      <a href="/review/">正直レビュー</a>
+      <a href="/money/" aria-current="page">お金</a>
+      <a href="/kaigyo/">開業・独立</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="article">
+
+  <!-- パンくず -->
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/">ホーム</a>
+    <span class="sep">/</span>
+    <a href="/keiei/">経営のリアル</a>
+    <span class="sep">/</span>
+    <span aria-current="page">カード決済を入れたらどうなるかを計算した記録</span>
+  </nav>
+
+  <!-- 記事ヘッダー -->
+  <header class="post-header">
+    <span class="post-cat">経営のリアル</span>
+    <h1 class="post-title">カード決済の営業を断り続けている弁当屋が、入れたらどうなるかを計算した——現金とPayPayだけの店で、手数料3%を取り返すのに要る新しいお客さんの数（※今も悩み中）</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-26">2026年12月26日 公開</time>
+      <span class="dot"></span>
+      <time datetime="2026-12-26">2026年12月26日 更新</time>
+      <span class="dot"></span>
+      <span>著者：HANABI</span>
+    </div>
+  </header>
+
+  <aside class="pr-notice" role="note" aria-label="広告に関する表示">
+    <span class="pr-notice__tag">PR</span>
+    <span>本記事はアフィリエイト広告を含みます。実際に自分の店で使ったツール・サービスのみを、対価の有無にかかわらず正直に評価しています。</span>
+  </aside>
+
+  <div class="post-body">
+
+    <!-- ① 結論ファースト -->
+    <div class="lede">
+      <span class="lede__label">この記事の結論</span>
+      <p>うちの店の支払い方法は、<strong>現金とPayPayだけ</strong>です。クレジットカードの端末の営業は、手数料が気になって、すべて断っています。</p>
+      <p>入れたらどうなるかを計算すると、手数料の負担は思ったより小さく、月に<strong>数人</strong>の新しいお客さんが来れば取り返せる大きさでした。ただ、支払い方法が理由で買うのをやめた人は、気づいた範囲で<strong>3年間に1人</strong>です。その数人が来るというのは希望的観測の気がして、今も悩んでいます。</p>
+    </div>
+
+    <!-- ② 数値ハイライト -->
+    <div class="stat-row" role="group" aria-label="この記事の数字">
+      <div class="stat"><div class="stat__num">約7<span style="font-size:1rem">割</span></div><div class="stat__label">店頭の売上のうち、現金の割合</div></div>
+      <div class="stat"><div class="stat__num">2〜3<span style="font-size:1rem">回</span></div><div class="stat__label">1か月にかかってくる営業の電話</div></div>
+      <div class="stat"><div class="stat__num">1<span style="font-size:1rem">人</span></div><div class="stat__label">3年間で、買うのをやめた人</div></div>
+    </div>
+
+    <!-- ③ 前提 -->
+    <h2>前提：現金が約7割、PayPayなどが約3割</h2>
+    <p>私は人口5万人未満の地方都市で弁当・惣菜店を2店舗営んでいます（詳しくは<a href="/about/">この人について</a>）。</p>
+    <p>今年の1月から9月までのレジの記録では、店頭の売上のうち約7割が現金、残りの約3割がPayPayなどの現金以外でした。</p>
+
+    <!-- ④ 本文 -->
+    <h2>1. 開店の準備で、PayPayは入れて、カードは見送った</h2>
+    <p>PayPayは、店を開く2か月ほど前にWebから申し込みました。1週間ほどで、QRコードが送られてきました。</p>
+    <p>入れようと思ったのは、現金を持たない人も多くいるので、その人が支払える受け皿が必要だと考えたからです。現金だけにしてしまうと、「今日はお金があまりないから、やめておこう」となり得ます。それを防ぐためでした。</p>
+    <p>クレジットカードの端末も考えましたが、手数料を見て、尻込みしました。まずはPayPayだけでやって、クレジットカードは後々考えていこうと思いました。</p>
+    <h3>お客さんとしては、カードをよく使っている</h3>
+    <p>私もふだんは、クレジットカードのタッチ決済を頻繁に使っています。毎回、店はこれぐらいの手数料を払っているのか、と考えてしまいます。</p>
+    <p>PayPayを入れた理由は、クレジットカードにもそのまま当てはまります。だから、今でも正直、悩んでいます。</p>
+
+    <h2>2. 営業の電話は月に2〜3回。断りやすいのは、忙しい時間だから</h2>
+    <p>決済の端末の営業の電話は、月に2〜3回かかってきます。忙しい時間にかかってきたり、個人の携帯にもかかってきたりします。正直、迷惑なので、断りやすいです。</p>
+    <p>もし手がすいているときにかかってきたら、ついつい聞いてしまうかもしれません。</p>
+
+    <h2>3. 「何が使えますか」と聞かれて、多くの人は現金で払う</h2>
+    <p>1日に1件か2件、お客さんから「支払いは何が使えますか」と聞かれます。現金かPayPayですと伝えると、現金で払う人が多いです。</p>
+    <p>おそらく、ほかの支払い方法を使いたいのだと思います。そういう需要があるのは間違いありません。ただ、カードを入れたら、今は現金で払ってくれているこの人たちの分にも、手数料がかかります。どうも踏ん切りがつかないのは、ここです。</p>
+
+    <h3>PayPayの約3割は、全国の飲食店より多い</h3>
+    <p>うちの約3割が多いのか少ないのか、全国の飲食店のレジを集計したデータ（2026年4月）と並べました。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>売上のうちの割合</th><th>全国の飲食店</th><th>うちの店</th></tr></thead>
+        <tbody>
+          <tr><td>PayPayなどのコード決済</td><td>1割弱（持ち帰りの店は1割を超える）</td><td>約3割</td></tr>
+          <tr><td>クレジットカード</td><td>4割強</td><td>0（使えません）</td></tr>
+          <tr><td>現金以外の合計</td><td>約56%</td><td>約3割</td></tr>
+          <tr><td>現金</td><td>約44%</td><td>約7割</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>PayPayの割合は、全国よりずっと多いです。一方で、現金以外の合計は、全国より少なくなりました。カードが使えないので、カードで払いたい人の一部がPayPayに、残りが現金に回っているのではないかと思います。支払い方法を聞いたあとに現金で払う人が多いことと、つじつまが合います。</p>
+
+    <h2>4. 3年間で1人だけ、買うのをやめた人がいた</h2>
+    <p>支払い方法が理由で買うのをやめた人は、気づいた範囲で、3年間に1人だけいました。</p>
+    <p>現金がなくて、PayPayにもチャージされていない。「どうしよう、どうしよう。今回はやめとくね」と、申し訳なさそうでした。とても恥ずかしそうな雰囲気でした。</p>
+    <p>その後、その方をお見かけしたことはありません。恥ずかしくて、次に来られなかったのかもしれないと、少し思いました。ただ、一度きりのお客さんもいるので、区別はついていません。</p>
+    <p>現金がなくてPayPayも使っていない人の中には、「ちょっと待ってね」と言って、ATMでおろして戻ってきてくれる人もいます。もしかしたら、断り文句だったのかもしれません。今となっては、想像の域を出ません。</p>
+
+    <h2>5. 手数料を計算する：増えるのは、現金から変わった分</h2>
+    <figure style="margin:1.6em 0;padding:1em;background:var(--c-sub);border-radius:var(--radius)">
+      <svg viewBox="0 0 440 222" width="100%" role="img" aria-label="売上1,000円あたりの手数料の比べ" style="display:block;max-width:440px;height:auto;font-family:var(--f-body)">
+  <text x="0" y="24" font-size="20" fill="var(--c-text)">現金</text>
+  <rect x="0" y="34" width="4" height="26" rx="2" fill="#C9CCC2"/>
+  <text x="14" y="54" font-size="20" font-weight="700" fill="var(--c-text)">0円</text>
+  <text x="0" y="98" font-size="20" fill="var(--c-text)">PayPay（約2.2%）</text>
+  <rect x="0" y="108" width="235" height="26" rx="4" fill="#D9A766"/>
+  <text x="245" y="128" font-size="20" font-weight="700" fill="var(--c-text)">約22円</text>
+  <text x="0" y="172" font-size="20" fill="var(--c-text)">クレジットカード（3%として）</text>
+  <rect x="0" y="182" width="320" height="26" rx="4" fill="#B5651D"/>
+  <text x="330" y="202" font-size="20" font-weight="700" fill="var(--c-text)">約30円</text>
+</svg>
+      <figcaption style="margin-top:.6em;font-size:.9rem;color:var(--c-muted)">売上1,000円あたり、店が払う手数料</figcaption>
+    </figure>
+    <p>PayPayにも、手数料はかかっています。月額のかからないプランで1.98%、消費税を足すと約2.2%です。クレジットカードは、各社の料金のページでは3.2%台が多く、相場は約2.7〜3.7%と案内されていました（2026年12月に確認）。この記事では3%で計算します。</p>
+    <p>PayPayの人がカードに変わっても、増えるのは1,000円につき約8円です。負担が大きく増えるのは、<strong>現金の人がカードに変わった分</strong>でした。</p>
+    <h3>取り返すのに、新しいお客さんは何人要るか</h3>
+    <p>店頭の売上が月100万円で、そのうち7割が現金の店を例にして計算しました。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>現金の人が、どれだけ変わるか</th><th>増える手数料</th><th>取り返すのに要る人</th></tr></thead>
+        <tbody>
+          <tr><td>1割がカードへ</td><td>月 約2,100円</td><td>月に約2人</td></tr>
+          <tr><td>2割がカードへ</td><td>月 約4,200円</td><td>月に約4人</td></tr>
+          <tr><td>世の中の平均（現金以外が58%）まで進む</td><td>月 約7,800円</td><td>月に約7人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure style="margin:1.6em 0;padding:1em;background:var(--c-sub);border-radius:var(--radius)">
+      <svg viewBox="0 0 440 222" width="100%" role="img" aria-label="手数料を取り返すのに要る新しいお客さんの数" style="display:block;max-width:440px;height:auto;font-family:var(--f-body)">
+  <text x="0" y="24" font-size="20" fill="var(--c-text)">現金の1割がカードに変わる</text>
+  <rect x="0" y="34" width="86" height="26" rx="4" fill="#C9CCC2"/>
+  <text x="96" y="54" font-size="20" font-weight="700" fill="var(--c-text)">月に約2人</text>
+  <text x="0" y="98" font-size="20" fill="var(--c-text)">現金の2割がカードに変わる</text>
+  <rect x="0" y="108" width="171" height="26" rx="4" fill="#D9A766"/>
+  <text x="181" y="128" font-size="20" font-weight="700" fill="var(--c-text)">月に約4人</text>
+  <text x="0" y="172" font-size="20" fill="var(--c-text)">世の中の平均まで進む</text>
+  <rect x="0" y="182" width="300" height="26" rx="4" fill="#B5651D"/>
+  <text x="310" y="202" font-size="20" font-weight="700" fill="var(--c-text)">月に約7人</text>
+</svg>
+      <figcaption style="margin-top:.6em;font-size:.9rem;color:var(--c-muted)">店頭の売上が月100万円の店で、増えた手数料を取り返すのに要る新しいお客さんの数</figcaption>
+    </figure>
+    <p>新しいお客さんは1人2,000円の買い物をして、材料費と手数料を引いて6割弱が残る、として計算しています。端末代と月額は0円としました。かかる会社なら、その分を足す必要があります。材料費の割合は<a href="/keiei/wariai-jissai/">帳簿から割合を出した記事</a>に書いています。</p>
+    <p>58%は、経済産業省が発表した2025年のキャッシュレス決済の割合です。このうち8割以上がクレジットカードでした。現金の人が実際にどれだけ変わるかは、入れてみないと分かりません。</p>
+
+    <h2>6. 入れたらお客さんは増えるのか</h2>
+    <p>店へのアンケートを2つ見つけましたが、結果には幅がありました。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>調査</th><th>売上が増えた</th><th>変化なし</th><th>減った</th></tr></thead>
+        <tbody>
+          <tr><td>店舗の経営者・従業員469人</td><td>27%</td><td>67%</td><td>6%</td></tr>
+          <tr><td>個人事業主130人</td><td>66.1%</td><td>32.3%</td><td>1.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>どちらも答えた人の実感で、カードだけではなく、キャッシュレス決済全体の話です。</p>
+    <p>自分の店で考えると、月に何人もの新しいお客さんが来てくれるというのは、希望的観測の気がしています。「PayPayと現金しか使えないから、やめておこう」と思っていた人が、「クレジットも使えるんだ」と知って来る。そういう人は、正直、あまりいないように感じています。</p>
+    <p>ただ、最初から来ていない人の数は、店からは見えません。</p>
+
+    <!-- ⑧ まとめ -->
+    <h2>まとめ：負担は思ったより小さい。でも、まだ入れていない</h2>
+    <p>計算すると、手数料は、月に数人の新しいお客さんで取り返せる大きさでした。一方で、支払い方法が理由で買うのをやめた人は、気づいた範囲で3年間に1人です。</p>
+    <p>お客さんとしてはカードをよく使い、店としては手数料に尻込みしている。その両方が自分なので、今も悩んでいます。今のところは、現金とPayPayだけで続けています。</p>
+
+    <!-- share:start -->
+    <aside class="share" aria-label="この記事を共有する">
+      <p class="share__label">役に立ったら、共有してもらえるとうれしいです</p>
+      <div class="share__list">
+        <a class="share__btn share__btn--x" href="https://x.com/intent/post?text=%E3%82%AB%E3%83%BC%E3%83%89%E6%B1%BA%E6%B8%88%E3%81%AE%E5%96%B6%E6%A5%AD%E3%82%92%E6%96%AD%E3%82%8A%E7%B6%9A%E3%81%91%E3%81%A6%E3%81%84%E3%82%8B%E5%BC%81%E5%BD%93%E5%B1%8B%E3%81%8C%E3%80%81%E5%85%A5%E3%82%8C%E3%81%9F%E3%82%89%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8B%E3%81%8B%E3%82%92%E8%A8%88%E7%AE%97%E3%81%97%E3%81%9F%E2%80%94%E2%80%94%E7%8F%BE%E9%87%91%E3%81%A8PayPay%E3%81%A0%E3%81%91%E3%81%AE%E5%BA%97%E3%81%A7%E3%80%81%E6%89%8B%E6%95%B0%E6%96%993%25%E3%82%92%E5%8F%96%E3%82%8A%E8%BF%94%E3%81%99%E3%81%AE%E3%81%AB%E8%A6%81%E3%82%8B%E6%96%B0%E3%81%97%E3%81%84%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%AE%E6%95%B0%EF%BC%88%E2%80%BB%E4%BB%8A%E3%82%82%E6%82%A9%E3%81%BF%E4%B8%AD%EF%BC%89&amp;url=https%3A%2F%2Fhikagen-techo.com%2Fkeiei%2Fcard-kessai%2F" target="_blank" rel="noopener nofollow">X</a>
+        <a class="share__btn share__btn--line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fhikagen-techo.com%2Fkeiei%2Fcard-kessai%2F" target="_blank" rel="noopener nofollow">LINE</a>
+        <a class="share__btn share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhikagen-techo.com%2Fkeiei%2Fcard-kessai%2F" target="_blank" rel="noopener nofollow">Facebook</a>
+        <a class="share__btn share__btn--hatena" href="https://b.hatena.ne.jp/entry/s/hikagen-techo.com/keiei/card-kessai/" target="_blank" rel="noopener nofollow">はてブ</a>
+        <a class="share__btn share__btn--threads" href="https://www.threads.net/intent/post?text=%E3%82%AB%E3%83%BC%E3%83%89%E6%B1%BA%E6%B8%88%E3%81%AE%E5%96%B6%E6%A5%AD%E3%82%92%E6%96%AD%E3%82%8A%E7%B6%9A%E3%81%91%E3%81%A6%E3%81%84%E3%82%8B%E5%BC%81%E5%BD%93%E5%B1%8B%E3%81%8C%E3%80%81%E5%85%A5%E3%82%8C%E3%81%9F%E3%82%89%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8B%E3%81%8B%E3%82%92%E8%A8%88%E7%AE%97%E3%81%97%E3%81%9F%E2%80%94%E2%80%94%E7%8F%BE%E9%87%91%E3%81%A8PayPay%E3%81%A0%E3%81%91%E3%81%AE%E5%BA%97%E3%81%A7%E3%80%81%E6%89%8B%E6%95%B0%E6%96%993%25%E3%82%92%E5%8F%96%E3%82%8A%E8%BF%94%E3%81%99%E3%81%AE%E3%81%AB%E8%A6%81%E3%82%8B%E6%96%B0%E3%81%97%E3%81%84%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%AE%E6%95%B0%EF%BC%88%E2%80%BB%E4%BB%8A%E3%82%82%E6%82%A9%E3%81%BF%E4%B8%AD%EF%BC%89%20https%3A%2F%2Fhikagen-techo.com%2Fkeiei%2Fcard-kessai%2F" target="_blank" rel="noopener nofollow">Threads</a>
+      </div>
+    </aside>
+    <!-- share:end -->
+
+    <!-- 著者ボックス -->
+    <aside class="author">
+      <div class="author__avatar" aria-hidden="true">火</div>
+      <div>
+        <p class="author__name">HANABI｜地方で小商いを仕組み化する人</p>
+        <p class="author__bio">人口5万人未満の地方都市で弁当・惣菜店を2店舗経営（開業3年目）。元自動車部品メーカーの生産技術職。GAS・Python・VBAによる業務自動化を武器に、味は専属の調理担当に任せ、仕組みと経営をほぼ一人で運営。</p>
+      </div>
+    </aside>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 class="faq__heading" id="faq-heading">よくある質問<span class="en">FAQ</span></h2>
+
+      <details>
+        <summary>個人の飲食店は、クレジットカード決済を入れたほうがいいですか？</summary>
+        <div class="faq__a"><p>私は、まだ入れていません。計算すると手数料の負担は思ったより小さかったのですが、支払い方法が理由で買うのをやめた人は、気づいた範囲で3年間に1人でした。入れても新しいお客さんが来るとは思いにくく、今も悩んでいます。</p></div>
+      </details>
+
+      <details>
+        <summary>クレジットカード決済の手数料は、どれくらいですか？</summary>
+        <div class="faq__a"><p>2026年12月に各社の料金のページを見ると、お店で使う場合は3.2%台が多く、相場は約2.7〜3.7%と案内されていました。この記事では3%で計算しています。</p></div>
+      </details>
+
+      <details>
+        <summary>PayPayの手数料は、どれくらいですか？</summary>
+        <div class="faq__a"><p>2026年12月の公式のページでは、月額のかからないプランで1.98%（税別）です。消費税を足すと約2.2%で、売上1,000円につき約22円です。</p></div>
+      </details>
+
+      <details>
+        <summary>PayPayは、申し込みからどれくらいで使えますか？</summary>
+        <div class="faq__a"><p>私の場合は、店を開く2か月ほど前にWebから申し込み、1週間ほどでQRコードが送られてきました。</p></div>
+      </details>
+
+      <details>
+        <summary>カード決済を入れると、売上は増えますか？</summary>
+        <div class="faq__a"><p>アンケートの結果には幅があります。469人への調査では「売上が増えた」が27%、「変化がない」が67%でした。個人事業主130人への調査では、「増えた」が66.1%でした。どちらも答えた人の実感で、カードだけの効果とは言い切れません。</p></div>
+      </details>
+    </section>
+
+    <!-- 関連記事 -->
+    <!-- ad-slot:start -->
+    <aside class="ad-slot" aria-label="広告">
+      <p class="ad-slot__label">PR・この店で実際に使っている道具</p>
+      <ul class="ad-slot__list">
+        <li class="ad-slot__item"><span class="ad-slot__name">会計ソフト：マネーフォワード クラウド会計</span><span class="ad-slot__note">事業用カードと口座の明細を自動で取り込んでいます。</span><a href="https://px.a8.net/svt/ejp?a8mat=4BIYCX+6JRRF6+3SPO+C8KZDE" rel="sponsored nofollow noopener" target="_blank">申し込みページを見る</a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIYCX+6JRRF6+3SPO+C8KZDE" alt=""></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">食品表示ラベル：ブラザー ラベルプリンター</span><span class="ad-slot__note">原材料やアレルギーの表示ラベルを印刷しています。</span><a href="https://amzn.to/49CpywV" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">炊飯：タイガー 業務用炊飯ジャー JNO-A361-XS（2升炊き）</span><span class="ad-slot__note">1年以上、1日2回以上炊いています。</span><a href="https://amzn.to/3PPnmLW" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="ad-slot__item"><span class="ad-slot__name">製氷機：パナソニック SIM-AS2500</span><span class="ad-slot__note">今の店で使っている、幅395mmの25kgクラスです。</span><a href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fsim-s2500%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </aside>
+    <!-- ad-slot:end -->
+
+    <nav class="related" aria-label="関連記事">
+      <h2 class="related__heading">あわせて読みたい</h2>
+      <div class="related__list">
+        <a class="related__item" href="/keiei/wariai-jissai/">
+          <span class="related__cat">経営のリアル</span>
+          <div class="related__title">原価率は、ほとんど見ていなかった——弁当屋が帳簿から出したら、食材は3割強、容器とパートさんの給料は1割弱ずつ。頭の中の数字とほぼ合っていた記録</div>
+        </a>
+        <a class="related__item" href="/keiei/takuhai-app/">
+          <span class="related__cat">経営のリアル</span>
+          <div class="related__title">都心では1日10万円売れると聞いた宅配アプリは、週3回の注文で3か月でやめた——売り切れの修正でやる意味を考え直した弁当屋が、手入力をなくそうとしている記録（※進行中）</div>
+        </a>
+        <a class="related__item" href="/review/airregi/">
+          <span class="related__cat">正直レビュー</span>
+          <div class="related__title">開業時にレジをAirレジにした理由と、弁当屋が2年使った正直な感想</div>
+        </a>
+      </div>
+    </nav>
+
+  </div><!-- /.post-body -->
+</article>
+  <!-- side:start -->
+  <aside class="side-rail side-rail--left" aria-label="広告">
+    <div class="side-rail__box">
+      <p class="side-rail__label">PR・今の店の厨房機器</p>
+      <ul class="side-rail__list">
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/gas-table/">マルゼン ガスレンジ RGR-1264D</a><span class="side-rail__note">今の店で使っている4口・オーブン付き。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Frgr-1264b%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/gas-fryer/">マルゼン フライヤー MGF-CM10K</a><span class="side-rail__note">今の店で使っている油量10Lの1槽式。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fmgf-cm10k%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+        <li class="side-rail__item"><a class="side-rail__read" href="/review/cold-table/">コールドテーブル LCU-151PX-EF</a><span class="side-rail__note">今の店で使っている LCU-151PM-EF の後継機。</span><a class="side-rail__buy" href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Flcu-151px-ef%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+  </aside>
+  <aside class="side-rail side-rail--right" aria-label="広告">
+    <div class="side-rail__box">
+      <p class="side-rail__label">PR・この店で実際に使っている道具</p>
+      <ul class="side-rail__list">
+        <li class="side-rail__item"><span class="side-rail__name">会計ソフト：マネーフォワード クラウド会計</span><span class="side-rail__note">事業用カードと口座の明細を自動で取り込んでいます。</span><a href="https://px.a8.net/svt/ejp?a8mat=4BIYCX+6JRRF6+3SPO+C8KZDE" rel="sponsored nofollow noopener" target="_blank">申し込みページを見る</a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIYCX+6JRRF6+3SPO+C8KZDE" alt=""></li>
+        <li class="side-rail__item"><span class="side-rail__name">食品表示ラベル：ブラザー ラベルプリンター</span><span class="side-rail__note">原材料やアレルギーの表示ラベルを印刷しています。</span><a href="https://amzn.to/49CpywV" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="side-rail__item"><span class="side-rail__name">炊飯：タイガー 業務用炊飯ジャー JNO-A361-XS（2升炊き）</span><span class="side-rail__note">1年以上、1日2回以上炊いています。</span><a href="https://amzn.to/3PPnmLW" rel="sponsored nofollow noopener" target="_blank">Amazonで見る</a></li>
+        <li class="side-rail__item"><span class="side-rail__name">製氷機：パナソニック SIM-AS2500</span><span class="side-rail__note">今の店で使っている、幅395mmの25kgクラスです。</span><a href="//af.moshimo.com/af/c/click?a_id=5607005&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fchuubou%2Fsim-s2500%2F" rel="sponsored nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場で見る</a><img src="//i.moshimo.com/af/i/impression?a_id=5607005&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+  </aside>
+  <!-- side:end -->
+</main>
+
+<!-- ===== フッター ===== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <div><span class="jp">火加減手帖</span> <span class="en">Hikagen Techo</span></div>
+        <div class="site-footer__tag">地方の小さな飲食店が、仕組みで勝つ。</div>
+      </div>
+        <nav aria-label="フッターナビ">
+          <a href="/keiei/">経営のリアル</a>
+          <a href="/shikumi/">仕組み化</a>
+          <a href="/review/">正直レビュー</a>
+          <a href="/money/">お金</a>
+          <a href="/kaigyo/">開業・独立</a>
+          <a href="/about/">この人について</a>
+          <a href="/privacy/">プライバシーポリシー</a>
+          <a href="/contact/">お問い合わせ</a>
+          <a href="/disclaimer/">免責事項</a>
+          <a href="/disclosure/">運営方針</a>
+        </nav>
+    </div>
+    <div class="site-footer__bottom">© 2026 火加減手帖 (Hikagen Techo)</div>
+  </div>
+</footer>
+
+</body>
+</html>
